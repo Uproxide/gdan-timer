@@ -8,7 +8,7 @@
 	},
 	"id": "uproxide.gdan-timer",
 	"name": "GDAN Timer",
-	"version": "v4.0.0",
+	"version": "v4.0.1",
 	"developers": [ "Uproxide", "Herozer" ],
 	"description": "Countdown Timer for GDAN",
 	"dependencies": {
