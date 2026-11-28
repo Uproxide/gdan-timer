@@ -18,8 +18,8 @@ public:
     }
 
     CCLabelBMFont* timerLabel = nullptr;
-    long long startTime = 1781366400000;
-    long long endTime = 1781452800000;
+    long long startTime = 1795885200000;
+    long long endTime = 1795971600000;
 
     bool gdanIsStarted = false;
     bool gdanIsFinished = false;

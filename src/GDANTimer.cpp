@@ -14,13 +14,12 @@ bool GDANTimer::init() {
 }
 
 void GDANTimer::doCountdownThing() {
+    auto now = std::chrono::system_clock::now();
+    auto timeSinceEpoch = now.time_since_epoch();
+
+    auto milliseconds = std::chrono::duration_cast<std::chrono::milliseconds>(timeSinceEpoch).count(); // should equal to the epoch time in   mili seconds as of RIGHT FUCKING NOW
     if (timerLabel) {
         if (!gdanIsFinished) {
-            auto now = std::chrono::system_clock::now();
-            auto timeSinceEpoch = now.time_since_epoch();
-
-            auto milliseconds = std::chrono::duration_cast<std::chrono::milliseconds>(timeSinceEpoch).count(); // should equal to the epoch time in   mili seconds as of RIGHT FUCKING NOW
-
             long totalMs = startTime - milliseconds;
             if (gdanIsStarted) {
                 totalMs = endTime - milliseconds;
@@ -42,7 +41,7 @@ void GDANTimer::doCountdownThing() {
             timerLabel->setString(formattedCountdown.c_str());
             // im so fucking scared            
         } else {
-            timerLabel->setString("GDAN 3 is over - Submit Now!");
+            timerLabel->setString("GDAN 4 is over - Submit Now!");
         }
 
     }

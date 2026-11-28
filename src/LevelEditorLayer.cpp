@@ -16,7 +16,16 @@ class $modify(GDANLevelEditorLayer, LevelEditorLayer) {
 		auto director = CCDirector::sharedDirector();
     	auto winSize = director->getWinSize();
 
+		auto now = std::chrono::system_clock::now();
+		auto timeSinceEpoch = now.time_since_epoch();
+
+		auto milliseconds = std::chrono::duration_cast<std::chrono::milliseconds>(timeSinceEpoch).count(); 
+
 		m_fields->m_timer = GDANTimer::create();
+		if (m_fields->m_timer->endTime >= milliseconds) {
+			return true;
+		}
+		
 		this->addChild(m_fields->m_timer);
 	
 		m_fields->m_timer->setPosition(winSize.width / 2, director->getScreenTop() - 45);
